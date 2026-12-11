@@ -6,5 +6,8 @@
   "extractedAt": "2026-12-11",
   "status": "reference-only",
   "referenceCommit": "see Git tag v3.5.0-b16",
-  "archive": null
+  "archive": {
+    "asset": "7dtd-reference-v3.5.0-b16.zip",
+    "sha256": "f63143c39b96b59970ce142d0c5d8a3752bb402aea410a4d4b1691de8f3da538"
+  }
 }
